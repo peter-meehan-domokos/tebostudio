@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import Birds from "./components/visualisations/birds-visual";
+import { SwitchplayFeature } from "./components/SwitchplayFeature";
+import { PerfectSquareFeature } from "./components/PerfectSquareFeature";
+import { DataVisualisationAuditFeature } from "./components/DataVisualisationAuditFeature";
 
 export default function Home() {
 
@@ -13,8 +16,14 @@ export default function Home() {
             <h1 className="font-[family-name:var(--font-montserrat)] font-bold text-5xl md:text-6xl text-[#1B2A49] mb-6 leading-tight">
               Making sense of a complex world
             </h1>
-            <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-8">
+            {/*this is for later when I start doing tebos properly<p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-8">
               Welcome to my studio, where I design and build data visualisations and sense-making experiences supported by interactive tools — called TEBOs. For work and education.
+            </p>*/}
+            <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-2">
+              I design and build data visualisations that make complex systems understandable — across sport, education, and living systems.
+            </p>
+            <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-8">
+              I focus on revealing relationships in data and turning them into tools people can think with, not just look at.
             </p>
             <Link
               href="/projects"
@@ -23,7 +32,7 @@ export default function Home() {
               Explore my work
             </Link>
             <p className="font-[family-name:var(--font-roboto)] text-sm text-[#333333] mt-4">
-              Discover how to bring complex ideas and data to life across a variety of fields.
+              See how relationships in data can be made clear and usable.
             </p>
           </div>
           <div className="rounded-2xl aspect-video overflow-visible">
@@ -32,8 +41,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Switchplay Featured Project */}
+      <SwitchplayFeature />
+
+      {/* Perfect Square Featured Project */}
+      <PerfectSquareFeature />
+
+      {/* Data Visualisation Audit Featured Service */}
+      <DataVisualisationAuditFeature />
+
       {/* Portfolio / Case Studies Section */}
-      <section className="py-20 px-6 bg-white">
+      <section className="hidden py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <h2 className="font-[family-name:var(--font-montserrat)] font-semibold text-4xl text-[#1B2A49] mb-4 text-center">
             Featured Projects
