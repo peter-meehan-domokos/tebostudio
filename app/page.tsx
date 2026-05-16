@@ -399,7 +399,7 @@ export default function Home() {
                 Let's collaborate
               </h2>
               <p className="font-[family-name:var(--font-roboto)] text-lg opacity-90">
-                Want to collaborate, book a program, or explore a data project? Get in touch.
+                Want to collaborate, book an audit, or explore a data project? Get in touch.
               </p>
             </div>
             <div className="flex flex-col md:flex-row gap-4">
