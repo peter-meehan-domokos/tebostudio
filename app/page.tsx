@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Birds from "./components/visualisations/birds-visual";
 import { SwitchplayEditorialFeature } from "./components/SwitchplayEditorialFeature";
-import { SwitchplayFeature } from "./components/SwitchplayFeature";
+// import { SwitchplayFeature } from "./components/SwitchplayFeature";
 import { PerfectSquareFeature } from "./components/PerfectSquareFeature";
 import { DataVisualisationAuditFeature } from "./components/DataVisualisationAuditFeature";
 
@@ -46,7 +46,7 @@ export default function Home() {
       <SwitchplayEditorialFeature />
 
       {/* Switchplay Featured Project */}
-      <SwitchplayFeature />
+      {/* <SwitchplayFeature /> */}
 
       {/* Perfect Square Featured Project */}
       <PerfectSquareFeature />
