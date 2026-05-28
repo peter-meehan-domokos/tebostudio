@@ -11,9 +11,23 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#F9F9F9]">
       {/* Hero / Header Section */}
-      <section className="bg-white py-20 px-6 md:py-32">
-        <div className="max-w-7xl mx-auto flex flex-col-reverse md:grid md:grid-cols-2 gap-12 items-center">
-          <div className="text-center md:text-left">
+      <section className="relative overflow-hidden bg-white px-6 pt-20 pb-16 md:pt-32 md:pb-24">
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at 66% 44%, rgba(114, 136, 156, 0.07), transparent 58%), radial-gradient(ellipse at 34% 72%, rgba(57, 166, 163, 0.035), transparent 48%), radial-gradient(ellipse at 44% 82%, rgba(255, 184, 77, 0.026), transparent 42%)",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute bottom-[12%] left-[12%] right-[18%] z-0 h-32 md:h-44"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(114, 136, 156, 0.045), transparent 72%)",
+          }}
+        />
+        <div className="relative z-10 max-w-7xl mx-auto flex flex-col-reverse md:grid md:grid-cols-2 gap-12 items-center">
+          <div className="relative z-20 text-center md:text-left">
             <h1 className="font-[family-name:var(--font-montserrat)] font-bold text-5xl md:text-6xl text-[#1B2A49] mb-6 leading-tight">
               Making sense of a complex world
             </h1>
@@ -21,7 +35,7 @@ export default function Home() {
               Welcome to my studio, where I design and build data visualisations and sense-making experiences supported by interactive tools — called TEBOs. For work and education.
             </p>*/}
             <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-2">
-              I design and build data visualisations that make complex systems understandable — across sport, education, and living systems.
+              I design and build data visualisations that make complex systems understandable.
             </p>
             <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-8">
               I focus on revealing relationships in data and turning them into tools people can think with, not just look at.
@@ -30,14 +44,65 @@ export default function Home() {
               href="/projects"
               className="inline-block bg-[#FFB84D] hover:bg-[#f5ab3d] text-[#1B2A49] font-[family-name:var(--font-montserrat)] font-semibold px-8 py-4 rounded-lg transition-colors text-lg"
             >
-              Explore my work
+              Explore projects
             </Link>
             <p className="font-[family-name:var(--font-roboto)] text-sm text-[#333333] mt-4">
-              See how relationships in data can be made clear and usable.
+              Visual systems for understanding relationships, behaviour, and complexity.
             </p>
           </div>
-          <div className="rounded-2xl aspect-video overflow-visible">
-            <Birds />
+          <div className="relative isolate aspect-video translate-y-4 overflow-visible md:translate-y-6">
+            <div
+              className="pointer-events-none absolute -inset-x-[14%] -inset-y-[20%] z-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 54% 48%, rgba(114, 136, 156, 0.11), transparent 60%), radial-gradient(circle at 34% 64%, rgba(57, 166, 163, 0.055), transparent 44%)",
+              }}
+            />
+            <div
+              className="pointer-events-none absolute -inset-x-[8%] -inset-y-[12%] z-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 62% 38%, rgba(255, 184, 77, 0.035), transparent 42%), radial-gradient(ellipse at 48% 62%, rgba(27, 42, 73, 0.04), transparent 64%)",
+              }}
+            />
+            <div className="relative z-10 h-full w-[120%] -translate-x-[13%] md:w-[124%] md:-translate-x-[14%]">
+              <Birds />
+            </div>
+            <div className="pointer-events-none absolute left-[58%] top-[47%] z-20 h-28 w-28 -translate-x-1/2 -translate-y-1/2 md:h-36 md:w-36">
+              <span className="hero-birds-pulse absolute left-1/2 top-1/2 block h-full w-full rounded-full border border-[rgba(114,136,156,0.16)]" />
+              <span className="hero-birds-pulse hero-birds-pulse-delayed absolute left-1/2 top-1/2 block h-full w-full rounded-full border border-[rgba(57,166,163,0.12)]" />
+            </div>
+            <style>{`
+              @keyframes hero-birds-pulse {
+                0%,
+                76% {
+                  opacity: 0;
+                  transform: translate(-50%, -50%) scale(0.16);
+                  filter: blur(0);
+                }
+                78% {
+                  opacity: 1;
+                }
+                88% {
+                  opacity: 0.38;
+                  transform: translate(-50%, -50%) scale(1.08);
+                  filter: blur(0.4px);
+                }
+                100% {
+                  opacity: 0;
+                  transform: translate(-50%, -50%) scale(1.85);
+                  filter: blur(1.1px);
+                }
+              }
+
+              .hero-birds-pulse {
+                animation: hero-birds-pulse 12.8s ease-out infinite;
+              }
+
+              .hero-birds-pulse-delayed {
+                animation-delay: 0.32s;
+              }
+            `}</style>
           </div>
         </div>
       </section>

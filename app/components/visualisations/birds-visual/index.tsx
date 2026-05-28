@@ -26,6 +26,9 @@ export default function BirdsVisual() {
   const repulsorRef = useRef<Repulsor | null>(null);
   const dimensionsRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
   const modeRef = useRef<Mode>(mode); // Track current mode for RAF loop
+  const isVisibleRef = useRef(false);
+  const nextMicroDisturbanceAtRef = useRef<number | null>(null);
+  const lastUserDisturbanceAtRef = useRef(0);
 
   // Create birds once (using useState to avoid useMemo impurity)
   const [initialBirds] = useState(() => {
@@ -138,22 +141,49 @@ export default function BirdsVisual() {
 
     const birds = birdsRef.current;
 
-    // Create color scales for each group
-    const blueScale = d3.scaleSequential(d3.interpolateBlues).domain([0.3, 1]);
-    const orangeScale = d3.scaleSequential(d => d3.interpolateRgb('#FFB84D', '#ff8c1a')(d)).domain([0.3, 1]);
-    const purpleScale = d3.scaleSequential(d => d3.interpolateRgb('#9B59B6', '#6c3483')(d)).domain([0.3, 1]);
+    // Legacy group names are preserved for the existing simulation layout.
+    const systemBlueScale = d3.scaleSequential(d => d3.interpolateRgb('#17243A', '#2F6FAD')(d)).domain([0.3, 1]);
+    const warmSignalScale = d3.scaleSequential(d => d3.interpolateRgb('#8F6D2A', '#D7A947')(d)).domain([0.3, 1]);
+    const mistFieldScale = d3.scaleSequential(d => d3.interpolateRgb('#6D8796', '#A8BBC2')(d)).domain([0.3, 1]);
 
     // Assign colors based on color group
     birds.forEach(bird => {
       const randomValue = Math.random() * 0.7 + 0.3;
       if (bird.colorGroup === 'blue') {
-        bird.color = blueScale(randomValue);
+        bird.color = systemBlueScale(randomValue);
       } else if (bird.colorGroup === 'orange') {
-        bird.color = orangeScale(randomValue);
+        bird.color = warmSignalScale(randomValue);
       } else if (bird.colorGroup === 'purple') {
-        bird.color = purpleScale(randomValue);
+        bird.color = mistFieldScale(randomValue);
       }
     });
+
+    const visualProfileByGroup: Record<'blue' | 'orange' | 'purple', {
+      alpha: [number, number];
+      radius: [number, number];
+    }> = {
+      blue: {
+        alpha: [0.46, 0.62],
+        radius: [4.8, 6.4]
+      },
+      orange: {
+        alpha: [0.24, 0.34],
+        radius: [3.2, 4.4]
+      },
+      purple: {
+        alpha: [0.18, 0.28],
+        radius: [3.8, 5.4]
+      }
+    };
+
+    const getBirdVisualProfile = (bird: BirdData) => {
+      const profile = visualProfileByGroup[bird.colorGroup ?? 'blue'];
+      const sizeT = Math.min(1, Math.max(0, ((bird.size ?? 1) - 0.7) / 0.7));
+      return {
+        alpha: profile.alpha[0] + (profile.alpha[1] - profile.alpha[0]) * sizeT,
+        radius: profile.radius[0] + (profile.radius[1] - profile.radius[0]) * sizeT
+      };
+    };
 
     // Calculate color brightness and assign colorRank within each color group
     const getColorBrightness = (color: string | undefined) => {
@@ -181,14 +211,57 @@ export default function BirdsVisual() {
     simRef.current = simulation;
 
     // Add positional forces for modes
-    const forceX = d3.forceX<BirdData>(w / 2).strength(0);
+    const fieldCenterX = w * 0.47;
+    const forceX = d3.forceX<BirdData>(fieldCenterX).strength(0);
     const forceY = d3.forceY<BirdData>(h / 2).strength(0);
-    const radial = d3.forceRadial<BirdData>(Math.min(w, h) * 0.28, w / 2, h / 2).strength(0);
+    const radial = d3.forceRadial<BirdData>(Math.min(w, h) * 0.28, fieldCenterX, h / 2).strength(0);
 
     simulation
       .force('x', forceX)
       .force('y', forceY)
       .force('radial', radial);
+
+    const scheduleNextMicroDisturbance = (now: number, minDelay: number, maxDelay: number) => {
+      nextMicroDisturbanceAtRef.current = now + d3.randomUniform(minDelay, maxDelay)();
+    };
+
+    const pickMicroDisturbanceOrigin = (W: number, H: number) => {
+      const zones = [
+        { x: 0.56, y: 0.5, weight: 0.42, spreadX: 0.13, spreadY: 0.16 },
+        { x: 0.46, y: 0.56, weight: 0.24, spreadX: 0.14, spreadY: 0.14 },
+        { x: 0.66, y: 0.54, weight: 0.22, spreadX: 0.11, spreadY: 0.13 },
+        { x: 0.52, y: 0.4, weight: 0.12, spreadX: 0.12, spreadY: 0.11 }
+      ];
+      const roll = Math.random();
+      let cumulative = 0;
+      const selected = zones.find(zone => {
+        cumulative += zone.weight;
+        return roll <= cumulative;
+      }) ?? zones[0];
+
+      const xRatio = selected.x + d3.randomNormal(0, selected.spreadX / 2.5)();
+      const yRatio = selected.y + d3.randomNormal(0, selected.spreadY / 2.5)();
+
+      return {
+        x: Math.min(W * 0.82, Math.max(W * 0.18, W * xRatio)),
+        y: Math.min(H * 0.78, Math.max(H * 0.2, H * yRatio))
+      };
+    };
+
+    const triggerMicroDisturbance = (now: number) => {
+      const { w: W, h: H } = dimensionsRef.current;
+      const origin = pickMicroDisturbanceOrigin(W, H);
+
+      repulsorRef.current = {
+        x: origin.x,
+        y: origin.y,
+        radius: Math.min(W, H) * d3.randomUniform(0.2, 0.34)(),
+        strength: d3.randomUniform(1.8, 3.2)(),
+        until: now + d3.randomUniform(560, 760)()
+      };
+
+      simulation.alpha(d3.randomUniform(0.28, 0.42)()).restart();
+    };
 
     // Tick handler with all updates
     simulation.on('tick', () => {
@@ -294,16 +367,30 @@ export default function BirdsVisual() {
         attractorRef.current = null;
       }
 
+      if (
+        isVisibleRef.current &&
+        nextMicroDisturbanceAtRef.current !== null &&
+        now >= nextMicroDisturbanceAtRef.current &&
+        !repulsorRef.current &&
+        !attractorRef.current &&
+        now - lastUserDisturbanceAtRef.current > 12000
+      ) {
+        triggerMicroDisturbance(now);
+        scheduleNextMicroDisturbance(now, 6000, 9000);
+      }
+
       // Render to canvas
       ctx.clearRect(0, 0, w, h);
-      ctx.globalAlpha = 0.5;
       
       birdsRef.current.forEach(bird => {
+        const visual = getBirdVisualProfile(bird);
+        ctx.globalAlpha = visual.alpha;
         ctx.fillStyle = bird.color ?? '#39A6A3';
         ctx.beginPath();
-        ctx.arc(bird.x ?? 0, bird.y ?? 0, 6, 0, Math.PI * 2);
+        ctx.arc(bird.x ?? 0, bird.y ?? 0, visual.radius, 0, Math.PI * 2);
         ctx.fill();
       });
+      ctx.globalAlpha = 1;
     });
 
     // Click interaction
@@ -328,13 +415,17 @@ export default function BirdsVisual() {
       // Use D3 random to generate values
       const randomRadius = d3.randomUniform(minRadius, maxRadius)();
       const randomStrength = d3.randomUniform(minStrength, maxStrength)();
+      const now = performance.now();
+
+      lastUserDisturbanceAtRef.current = now;
+      scheduleNextMicroDisturbance(now, 12000, 18000);
 
       repulsorRef.current = {
         x: local.x,
         y: local.y,
         radius: randomRadius,
         strength: randomStrength,
-        until: performance.now() + 700
+        until: now + 700
       };
 
       // Reheat simulation to give forces energy to return birds
@@ -366,14 +457,19 @@ export default function BirdsVisual() {
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         const isVisible = entries[0].isIntersecting;
+        isVisibleRef.current = isVisible;
         
         if (isVisible) {
           // Resume simulation when scrolled back into view
           console.log('🟢 Birds visible - resuming simulation');
+          if (nextMicroDisturbanceAtRef.current === null) {
+            scheduleNextMicroDisturbance(performance.now(), 3000, 5000);
+          }
           simulation.restart();
         } else {
           // Pause simulation when off-screen
           console.log('🔴 Birds off-screen - pausing simulation');
+          nextMicroDisturbanceAtRef.current = null;
           simulation.stop();
         }
       },
@@ -387,6 +483,7 @@ export default function BirdsVisual() {
       canvas.removeEventListener('pointerdown', handlePointerDown);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
+      nextMicroDisturbanceAtRef.current = null;
       simulation.stop();
       simRef.current = null;
     };
@@ -400,13 +497,14 @@ export default function BirdsVisual() {
     const birds = birdsRef.current;
     const { w, h } = dimensionsRef.current;
     const cy = h / 2;
+    const fieldCenterX = w * 0.47;
     
-    // Calculate three horizontal centers (left, center, right)
+    // Calculate three horizontal centers with a restrained leftward field bias.
     const getCenterX = (colorGroup: 'blue' | 'orange' | 'purple' | undefined) => {
-      if (colorGroup === 'blue') return w / 6;
-      if (colorGroup === 'orange') return w / 2;
-      if (colorGroup === 'purple') return (5 * w) / 6;
-      return w / 2;
+      if (colorGroup === 'blue') return w * 0.2;
+      if (colorGroup === 'orange') return fieldCenterX;
+      if (colorGroup === 'purple') return w * 0.79;
+      return fieldCenterX;
     };
 
     const fx = sim.force('x') as d3.ForceX<BirdData>;
@@ -427,7 +525,7 @@ export default function BirdsVisual() {
       });
       
       // Use very gentle forces to move birds to random positions
-      fx.x((d) => d.slotX ?? w / 2).strength(0.05);
+      fx.x((d) => d.slotX ?? fieldCenterX).strength(0.05);
       fy.y((d) => d.slotY ?? h / 2).strength(0.05);
       
       sim.alphaTarget(0.12); // Keep simulation gently warm during transition
@@ -574,14 +672,42 @@ export default function BirdsVisual() {
         left: '50%',
         transform: 'translateX(-50%)',
         fontFamily: 'var(--font-roboto)',
-        fontSize: 13,
-        color: '#999999',
+        fontSize: 14,
+        fontWeight: 400,
+        color: 'rgba(27, 42, 73, 0.48)',
         textAlign: 'center',
-        opacity: 0.8,
-        whiteSpace: 'nowrap'
+        opacity: 0.86,
+        whiteSpace: 'nowrap',
+        letterSpacing: '0.01em',
+        animation: 'hero-birds-label-pulse 5.4s ease-out infinite'
       }}>
-        click above to cause chaos
+        disturb the system
       </div>
+      <style>{`
+        @keyframes hero-birds-label-pulse {
+          0%,
+          58% {
+            opacity: 0.86;
+            color: rgba(27, 42, 73, 0.48);
+            text-shadow: none;
+          }
+          68% {
+            opacity: 0.98;
+            color: rgba(27, 42, 73, 0.64);
+            text-shadow: 0 0 14px rgba(57, 166, 163, 0.12);
+          }
+          82% {
+            opacity: 0.94;
+            color: rgba(27, 42, 73, 0.58);
+            text-shadow: 0 0 10px rgba(114, 136, 156, 0.1);
+          }
+          100% {
+            opacity: 0.86;
+            color: rgba(27, 42, 73, 0.48);
+            text-shadow: none;
+          }
+        }
+      `}</style>
     </div>
   );
 }
