@@ -28,8 +28,7 @@ export function SwitchplayEditorialFeature(): JSX.Element {
               The Problem
             </p>
             <p className="font-[family-name:var(--font-roboto)] text-base leading-relaxed text-[#4D5360] md:text-lg">
-              People often experience progress tracking as judgement. When metrics become the goal,
-              motivation can collapse precisely when support is needed most.
+              In complex environments, progress is shaped by both data and human judgement. Yet people must often navigate competing priorities, uncertainty, and information overload while trying to stay focused on what matters most.
             </p>
           </div>
 
@@ -38,9 +37,7 @@ export function SwitchplayEditorialFeature(): JSX.Element {
               The Approach
             </p>
             <p className="font-[family-name:var(--font-roboto)] text-base leading-relaxed text-[#4D5360] md:text-lg">
-              Switchplay explores how goals, actions, and signals can be structured into reusable
-              paths. Layered cards and force-field visualisations help people stay oriented even
-              when progress is messy or uneven.
+              Switchplay explores how progression systems can balance objective evidence with human experience. Structured decks, layered cards, and human-centred visualisations help people focus on meaningful signals without reducing development to scores and dashboards.
             </p>
           </div>
 

@@ -27,8 +27,7 @@ export function SwitchplayFeature(): JSX.Element {
                 The Problem
               </p>
               <p className="font-[family-name:var(--font-roboto)] text-sm text-white/70 leading-relaxed">
-                Coaches and players struggle to connect performance data with what to actually do next.
-                Insights exist but are not clearly translated into action.
+                In complex environments, progress is shaped by both data and human judgement. Yet people must often navigate competing priorities, uncertainty, and information overload while trying to stay focused on what matters most.
               </p>
             </div>
 
@@ -37,9 +36,7 @@ export function SwitchplayFeature(): JSX.Element {
                 The Approach
               </p>
               <p className="font-[family-name:var(--font-roboto)] text-sm text-white/70 leading-relaxed">
-                Switchplay connects measurable performance data with actionable steps inside a shared
-                system used by coaches, players, and support staff. It helps make development clearer
-                and more structured.
+                Switchplay explores how progression systems can balance objective evidence with human experience. Structured decks, layered cards, and human-centred visualisations help people focus on meaningful signals without reducing development to scores and dashboards.
               </p>
             </div>
 
