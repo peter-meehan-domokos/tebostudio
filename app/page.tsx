@@ -35,7 +35,7 @@ export default function Home() {
               Welcome to my studio, where I design and build data visualisations and sense-making experiences supported by interactive tools — called TEBOs. For work and education.
             </p>*/}
             <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-2">
-              I design and build data visualisations that make complex systems understandable.
+              I design and build data visualisations that help people understand and navigate complex systems.
             </p>
             <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-8">
               I focus on revealing relationships in data and turning them into tools people can think with, not just look at.

@@ -2,13 +2,6 @@ import type { JSX } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-const tags = [
-  'Mobile product design',
-  'Data visualisation',
-  'Interaction system',
-  'Human-in-the-loop UX',
-];
-
 export function SwitchplayEditorialFeature(): JSX.Element {
   return (
     <section className="relative isolate overflow-hidden bg-[#F4EFE7] px-6 py-24 md:py-32 lg:py-40">
@@ -29,33 +22,37 @@ export function SwitchplayEditorialFeature(): JSX.Element {
           <h2 className="mb-6 font-[family-name:var(--font-montserrat)] text-5xl font-bold leading-tight text-[#1B2A49] md:text-6xl">
             Switchplay
           </h2>
-          <p className="mb-5 font-[family-name:var(--font-roboto)] text-lg leading-relaxed text-[#2E3544] md:text-xl">
-            A mobile-first progression system exploring how young people can track growth without
-            turning personal development into punishment.
-          </p>
-          <p className="mb-8 font-[family-name:var(--font-roboto)] text-base leading-relaxed text-[#4D5360] md:text-lg">
-            The interface uses layered cards, soft spatial depth, and force-field style
-            visualisations to show continuity even when performance drops. The design asks a
-            simple question: what if low data did not have to feel like failure?
-          </p>
 
-          <div className="mb-10 flex flex-wrap gap-2.5">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full bg-white/58 px-3.5 py-2 font-[family-name:var(--font-roboto)] text-xs font-medium text-[#4D5360] shadow-[0_1px_0_rgba(27,42,73,0.06)] ring-1 ring-[#1B2A49]/8 backdrop-blur"
-              >
-                {tag}
-              </span>
-            ))}
+          <div className="mb-6 border-l-2 border-[#1B2A49]/20 pl-4">
+            <p className="mb-2 font-[family-name:var(--font-montserrat)] text-xs font-semibold uppercase tracking-widest text-[#7B796F]">
+              The Problem
+            </p>
+            <p className="font-[family-name:var(--font-roboto)] text-base leading-relaxed text-[#4D5360] md:text-lg">
+              People often experience progress tracking as judgement. When metrics become the goal,
+              motivation can collapse precisely when support is needed most.
+            </p>
+          </div>
+
+          <div className="mb-10 border-l-2 border-[#FFB84D]/55 pl-4">
+            <p className="mb-2 font-[family-name:var(--font-montserrat)] text-xs font-semibold uppercase tracking-widest text-[#7B796F]">
+              The Approach
+            </p>
+            <p className="font-[family-name:var(--font-roboto)] text-base leading-relaxed text-[#4D5360] md:text-lg">
+              Switchplay explores how goals, actions, and signals can be structured into reusable
+              paths. Layered cards and force-field visualisations help people stay oriented even
+              when progress is messy or uneven.
+            </p>
           </div>
 
           <Link
             href="/switchplay"
             className="inline-block rounded-lg bg-[#1B2A49] px-7 py-4 font-[family-name:var(--font-montserrat)] text-base font-semibold text-white shadow-[0_18px_40px_rgba(27,42,73,0.18)] transition-colors hover:bg-[#243556]"
           >
-            View project
+            View project →
           </Link>
+          <p className="mt-4 font-[family-name:var(--font-roboto)] text-xs leading-relaxed text-[#4D5360]">
+            See how progression systems can support growth without turning data into judgement.
+          </p>
         </div>
 
         <div className="relative mx-auto flex min-h-[580px] w-full max-w-[580px] items-center justify-center sm:min-h-[700px] lg:max-w-none">

@@ -59,9 +59,10 @@ export function DataVisualisationAuditFeature(): JSX.Element {
               <p className="font-[family-name:var(--font-montserrat)] font-semibold text-xs uppercase tracking-widest text-white/40 mb-2">
                 The Problem
               </p>
-                <p className="font-[family-name:var(--font-roboto)] text-sm text-white/70 leading-relaxed">
-                Complex visualisations often fail quietly. The data is present, but hierarchy,
-                interpretation, and next steps are unclear.
+              <p className="font-[family-name:var(--font-roboto)] text-sm text-white/70 leading-relaxed">
+                Data visualisations are often treated as UI components, when in reality they are
+                specialised cognitive tools. The data may be present, but important relationships,
+                hierarchy, and interpretation can still be difficult to see.
               </p>
             </div>
 
@@ -70,8 +71,9 @@ export function DataVisualisationAuditFeature(): JSX.Element {
                 The Approach
               </p>
               <p className="font-[family-name:var(--font-roboto)] text-sm text-white/70 leading-relaxed">
-                I review your visualisations through a structured diagnostic lens, separating quick
-                interventions from deeper structural issues so teams know what to act on.
+                I review visualisations through a structured data visualisation lens, identifying
+                where understanding breaks down and separating quick improvements from deeper
+                structural issues.
               </p>
             </div>
 

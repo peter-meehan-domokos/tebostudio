@@ -57,8 +57,9 @@ export function PerfectSquareFeature(): JSX.Element {
                 The Problem
               </p>
               <p className="font-[family-name:var(--font-roboto)] text-sm text-white/70 leading-relaxed">
-                Complex datasets with many variables are difficult to interpret using traditional approaches.
-                Relationships across dimensions exist but are hard to see clearly.
+                Complex datasets with many variables are difficult to interpret using traditional
+                approaches. Important relationships exist across dimensions, but traditional views
+                rarely reveal them.
               </p>
             </div>
 
