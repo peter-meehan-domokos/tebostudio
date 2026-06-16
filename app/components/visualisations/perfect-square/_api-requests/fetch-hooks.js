@@ -1,5 +1,9 @@
 'use client'
 import { useState, useEffect } from "react";
+import { getStaticPerfectSquareGraphqlData } from "./static-data";
+
+// Temporary while the Heroku GraphQL server is disabled. Set to false to re-enable server-backed data.
+const USE_STATIC_PERFECT_SQUARE_DATA = true;
 
 const URL = process.env.NODE_ENV === "development" ?
   "http://localhost:8080/graphql" :
@@ -11,7 +15,6 @@ export const useFetch = (query) => {
   const [error, setError] = useState(null);
 
   const stringifiedQuery = JSON.stringify({ query });
-  const _q = query.includes("getExamples") ? "get-examples" : query
 
   useEffect(() => {
     //check if fetched previously
@@ -21,6 +24,14 @@ export const useFetch = (query) => {
     const fetchData = async () => {
       setLoading(true);
       try {
+        if (USE_STATIC_PERFECT_SQUARE_DATA) {
+          const staticData = getStaticPerfectSquareGraphqlData(query);
+          setData(prevState => ({ ...prevState, [stringifiedQuery]: staticData }));
+          setError(null);
+          setLoading(false);
+          return;
+        }
+
         const response = await fetch(URL, { 
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
