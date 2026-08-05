@@ -65,7 +65,7 @@ export default function Home() {
                   "radial-gradient(ellipse at 62% 38%, rgba(255, 184, 77, 0.035), transparent 42%), radial-gradient(ellipse at 48% 62%, rgba(27, 42, 73, 0.04), transparent 64%)",
               }}
             />
-            <div className="relative z-10 h-full w-[120%] -translate-x-[13%] md:w-[124%] md:-translate-x-[14%]">
+            <div className="relative z-10 h-full w-full translate-x-0 md:w-[124%] md:-translate-x-[14%]">
               <Birds />
             </div>
             <div className="pointer-events-none absolute left-[58%] top-[47%] z-20 h-28 w-28 -translate-x-1/2 -translate-y-1/2 md:h-36 md:w-36">
