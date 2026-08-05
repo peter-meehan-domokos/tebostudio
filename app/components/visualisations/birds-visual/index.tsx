@@ -1,16 +1,122 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
-import { clampPosition, clampSpeed, assignLineSlots } from './utils';
+import { clampPosition, clampSpeed } from './utils';
 import { BirdData, Repulsor, Mode } from './simulation/types';
 import { 
   createBirdSimulation, 
   updateBirdAngle, 
   defaultSimulationConfig
 } from './simulation/simulation';
-import { createWanderForce } from './simulation/forces';
 import { SHOULD_SHOW_CTRLS } from './constants';
 import './bird/bird.css';
+
+type BirdSimulation = ReturnType<typeof createBirdSimulation>;
+
+const applyModeForces = (
+  sim: BirdSimulation,
+  birds: BirdData[],
+  mode: Mode,
+  dimensions: { w: number; h: number },
+  restart: boolean
+) => {
+  const { w, h } = dimensions;
+  const cy = h / 2;
+  const fieldCenterX = w * 0.47;
+  
+  // Calculate three horizontal centers with a restrained leftward field bias.
+  const getCenterX = (colorGroup: 'blue' | 'orange' | 'purple' | undefined) => {
+    if (colorGroup === 'blue') return w * 0.2;
+    if (colorGroup === 'orange') return fieldCenterX;
+    if (colorGroup === 'purple') return w * 0.79;
+    return fieldCenterX;
+  };
+
+  const fx = sim.force('x') as d3.ForceX<BirdData>;
+  const fy = sim.force('y') as d3.ForceY<BirdData>;
+  const fr = sim.force('radial') as d3.ForceRadial<BirdData>;
+
+  // Defaults: off
+  fx.strength(0);
+  fy.strength(0);
+  fr.strength(0);
+
+  if (mode === 'chaos') {
+    // Set random target positions for smooth transition across entire space
+    const margin = 40;
+    birds.forEach(b => {
+      b.slotX = margin + Math.random() * Math.max(0, w - margin * 2);
+      b.slotY = margin + Math.random() * Math.max(0, h - margin * 2);
+    });
+    
+    // Use very gentle forces to move birds to random positions
+    fx.x((d) => d.slotX ?? fieldCenterX).strength(0.05);
+    fy.y((d) => d.slotY ?? h / 2).strength(0.05);
+    
+    if (restart) {
+      sim.alphaTarget(0.12); // Keep simulation gently warm during transition
+      sim.alpha(0.08).restart(); // Very gentle boost
+    }
+    
+    // Let forces naturally drift birds to their positions without sudden velocity changes
+  } else {
+    if (restart) {
+      sim.alphaTarget(0.03); // Keep gently warm for continuous wander
+    }
+    
+    if (mode === 'bunch') {
+      // Each color group has its own center horizontally
+      fx.x((d) => getCenterX(d.colorGroup)).strength((d) => {
+        const rank = d.colorRank ?? 0;
+        const t = 1 - (rank / 299); // 1 (lightest) to 0 (darkest) within group of 300
+        return 0.01 + t * 0.04; // Range: 0.05 (light, weak pull) to 0.01 (dark, strong pull)
+      });
+      fy.y(cy).strength((d) => {
+        const rank = d.colorRank ?? 0;
+        const t = 1 - (rank / 299);
+        return 0.01 + t * 0.04;
+      });
+    }
+
+    if (mode === 'circle') {
+      const radius = Math.min(w, h) * 0.28;
+      
+      // Calculate exact positions around three separate circles based on colorRank
+      birds.forEach(b => {
+        const rank = b.colorRank ?? 0;
+        const angle = (rank / 300) * Math.PI * 2 - Math.PI / 2; // Start at top, clockwise
+        const centerX = getCenterX(b.colorGroup);
+        b.slotX = centerX + radius * Math.cos(angle);
+        b.slotY = cy + radius * Math.sin(angle);
+      });
+      
+      // Pull birds to their calculated circle positions
+      fx.x((d) => d.slotX ?? getCenterX(d.colorGroup)).strength(0.05);
+      fy.y((d) => d.slotY ?? cy).strength(0.05);
+    }
+
+    if (mode === 'line') {
+      // Use pre-calculated colorRank for vertical positioning within each color group
+      const margin = 40;
+      const usable = Math.max(1, h - margin * 2);
+      
+      birds.forEach(b => {
+        const rank = b.colorRank ?? 0;
+        const t = rank / 299; // 0 to 1 within group of 300
+        b.slotX = getCenterX(b.colorGroup);
+        b.slotY = margin + t * usable;
+      });
+      
+      fx.x((d) => d.slotX ?? getCenterX(d.colorGroup)).strength(0.042);
+      fy.y((d) => d.slotY ?? cy).strength(0.035);
+    }
+
+    if (restart) {
+      // Very gentle reheat on mode change for smooth ordered transitions
+      sim.alpha(0.12).restart();
+    }
+  }
+};
 
 export default function BirdsVisual() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -54,9 +160,6 @@ export default function BirdsVisual() {
     );
   });
 
-  // Wander force function (stored in ref)
-  const wanderForceRef = useRef(createWanderForce(defaultSimulationConfig.wanderStrength));
-  
   // Attractor force state (pulls birds to fill vacuum after repulsor expires)
   const attractorRef = useRef<Repulsor | null>(null);
 
@@ -110,25 +213,56 @@ export default function BirdsVisual() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Get viewport dimensions
-    const getViewport = () => {
-      const rect = containerEl.getBoundingClientRect();
+    let currentDpr = 0;
+
+    // Get visible CSS-pixel drawing dimensions from the observed container.
+    const getViewport = (entry?: ResizeObserverEntry) => {
+      const contentBox = entry?.contentBoxSize;
+      const boxSize = Array.isArray(contentBox) ? contentBox[0] : contentBox;
+      if (boxSize && boxSize.inlineSize > 0 && boxSize.blockSize > 0) {
+        return {
+          w: Math.max(1, boxSize.inlineSize),
+          h: Math.max(1, boxSize.blockSize)
+        };
+      }
+
+      const rect = entry?.contentRect ?? containerEl.getBoundingClientRect();
       return { 
         w: Math.max(1, rect.width), 
         h: Math.max(1, rect.height) 
       };
     };
 
-    const { w, h } = getViewport();
-    dimensionsRef.current = { w, h };
+    const updateCanvasBuffer = (viewport: { w: number; h: number }) => {
+      const dpr = window.devicePixelRatio || 1;
+      const backingWidth = Math.max(1, Math.round(viewport.w * dpr));
+      const backingHeight = Math.max(1, Math.round(viewport.h * dpr));
+      const dimensionsChanged =
+        Math.abs(dimensionsRef.current.w - viewport.w) > 0.5 ||
+        Math.abs(dimensionsRef.current.h - viewport.h) > 0.5;
+      const backingChanged =
+        canvas.width !== backingWidth ||
+        canvas.height !== backingHeight;
+      const dprChanged = currentDpr !== dpr;
 
-    // Handle retina displays
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    canvas.style.width = `${w}px`;
-    canvas.style.height = `${h}px`;
-    ctx.scale(dpr, dpr);
+      if (!dimensionsChanged && !backingChanged && !dprChanged) {
+        return false;
+      }
+
+      dimensionsRef.current = viewport;
+      currentDpr = dpr;
+
+      if (backingChanged) {
+        canvas.width = backingWidth;
+        canvas.height = backingHeight;
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return true;
+    };
+
+    updateCanvasBuffer(getViewport());
+    const { w, h } = dimensionsRef.current;
 
     // Initialize birds only once
     if (birdsRef.current.length === 0) {
@@ -380,7 +514,7 @@ export default function BirdsVisual() {
       }
 
       // Render to canvas
-      ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, W, H);
       
       birdsRef.current.forEach(bird => {
         const visual = getBirdVisualProfile(bird);
@@ -437,15 +571,17 @@ export default function BirdsVisual() {
     canvas.addEventListener('pointerdown', handlePointerDown);
 
     // Resize handler
-    const resizeObserver = new ResizeObserver(() => {
-      const viewport = getViewport();
-      dimensionsRef.current = viewport;
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = viewport.w * dpr;
-      canvas.height = viewport.h * dpr;
-      canvas.style.width = `${viewport.w}px`;
-      canvas.style.height = `${viewport.h}px`;
-      ctx.scale(dpr, dpr);
+    const resizeObserver = new ResizeObserver((entries) => {
+      const didResize = updateCanvasBuffer(getViewport(entries[0]));
+      if (!didResize) return;
+
+      applyModeForces(
+        simulation,
+        birdsRef.current,
+        modeRef.current,
+        dimensionsRef.current,
+        false
+      );
       simulation.alpha(0.4).restart();
     });
     resizeObserver.observe(containerEl);
@@ -461,14 +597,12 @@ export default function BirdsVisual() {
         
         if (isVisible) {
           // Resume simulation when scrolled back into view
-          console.log('🟢 Birds visible - resuming simulation');
           if (nextMicroDisturbanceAtRef.current === null) {
             scheduleNextMicroDisturbance(performance.now(), 3000, 5000);
           }
           simulation.restart();
         } else {
           // Pause simulation when off-screen
-          console.log('🔴 Birds off-screen - pausing simulation');
           nextMicroDisturbanceAtRef.current = null;
           simulation.stop();
         }
@@ -494,97 +628,7 @@ export default function BirdsVisual() {
     const sim = simRef.current;
     if (!sim) return;
 
-    const birds = birdsRef.current;
-    const { w, h } = dimensionsRef.current;
-    const cy = h / 2;
-    const fieldCenterX = w * 0.47;
-    
-    // Calculate three horizontal centers with a restrained leftward field bias.
-    const getCenterX = (colorGroup: 'blue' | 'orange' | 'purple' | undefined) => {
-      if (colorGroup === 'blue') return w * 0.2;
-      if (colorGroup === 'orange') return fieldCenterX;
-      if (colorGroup === 'purple') return w * 0.79;
-      return fieldCenterX;
-    };
-
-    const fx = sim.force('x') as d3.ForceX<BirdData>;
-    const fy = sim.force('y') as d3.ForceY<BirdData>;
-    const fr = sim.force('radial') as d3.ForceRadial<BirdData>;
-
-    // Defaults: off
-    fx.strength(0);
-    fy.strength(0);
-    fr.strength(0);
-
-    if (mode === 'chaos') {
-      // Set random target positions for smooth transition across entire space
-      const margin = 40;
-      birds.forEach(b => {
-        b.slotX = margin + Math.random() * Math.max(0, w - margin * 2);
-        b.slotY = margin + Math.random() * Math.max(0, h - margin * 2);
-      });
-      
-      // Use very gentle forces to move birds to random positions
-      fx.x((d) => d.slotX ?? fieldCenterX).strength(0.05);
-      fy.y((d) => d.slotY ?? h / 2).strength(0.05);
-      
-      sim.alphaTarget(0.12); // Keep simulation gently warm during transition
-      sim.alpha(0.08).restart(); // Very gentle boost
-      
-      // Let forces naturally drift birds to their positions without sudden velocity changes
-    } else {
-      sim.alphaTarget(0.03); // Keep gently warm for continuous wander
-      
-      if (mode === 'bunch') {
-        // Each color group has its own center horizontally
-        fx.x((d) => getCenterX(d.colorGroup)).strength((d) => {
-          const rank = d.colorRank ?? 0;
-          const t = 1 - (rank / 299); // 1 (lightest) to 0 (darkest) within group of 300
-          return 0.01 + t * 0.04; // Range: 0.05 (light, weak pull) to 0.01 (dark, strong pull)
-        });
-        fy.y(cy).strength((d) => {
-          const rank = d.colorRank ?? 0;
-          const t = 1 - (rank / 299);
-          return 0.01 + t * 0.04;
-        });
-      }
-
-      if (mode === 'circle') {
-        const radius = Math.min(w, h) * 0.28;
-        
-        // Calculate exact positions around three separate circles based on colorRank
-        birds.forEach(b => {
-          const rank = b.colorRank ?? 0;
-          const angle = (rank / 300) * Math.PI * 2 - Math.PI / 2; // Start at top, clockwise
-          const centerX = getCenterX(b.colorGroup);
-          b.slotX = centerX + radius * Math.cos(angle);
-          b.slotY = cy + radius * Math.sin(angle);
-        });
-        
-        // Pull birds to their calculated circle positions
-        fx.x((d) => d.slotX ?? getCenterX(d.colorGroup)).strength(0.05);
-        fy.y((d) => d.slotY ?? cy).strength(0.05);
-      }
-
-      if (mode === 'line') {
-        // Use pre-calculated colorRank for vertical positioning within each color group
-        const margin = 40;
-        const usable = Math.max(1, h - margin * 2);
-        
-        birds.forEach(b => {
-          const rank = b.colorRank ?? 0;
-          const t = rank / 299; // 0 to 1 within group of 300
-          b.slotX = getCenterX(b.colorGroup);
-          b.slotY = margin + t * usable;
-        });
-        
-        fx.x((d) => d.slotX ?? getCenterX(d.colorGroup)).strength(0.042);
-        fy.y((d) => d.slotY ?? cy).strength(0.035);
-      }
-
-      // Very gentle reheat on mode change for smooth ordered transitions
-      sim.alpha(0.12).restart();
-    }
+    applyModeForces(sim, birdsRef.current, mode, dimensionsRef.current, true);
   }, [mode]);
 
   return (

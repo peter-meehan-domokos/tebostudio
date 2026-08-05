@@ -35,10 +35,10 @@ export default function Home() {
               Welcome to my studio, where I design and build data visualisations and sense-making experiences supported by interactive tools — called TEBOs. For work and education.
             </p>*/}
             <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-2">
-              I design and build data visualisations that help people understand and navigate complex systems.
+              I design and build visualisations and interactive tools that help people understand, learn and navigate complex systems.
             </p>
             <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-8">
-              I focus on revealing relationships in data and turning them into tools people can think with, not just look at.
+              I focus on revealing relationships in data, experience and behaviour, turning them into tools people can act on.
             </p>
             <Link
               href="/projects"
@@ -47,7 +47,7 @@ export default function Home() {
               Explore projects
             </Link>
             <p className="font-[family-name:var(--font-roboto)] text-sm text-[#333333] mt-4">
-              Visual systems for understanding relationships, behaviour, and complexity.
+              Visual systems for understanding relationships, behaviour, and progress.
             </p>
           </div>
           <div className="relative isolate aspect-video translate-y-4 overflow-visible md:translate-y-6">
