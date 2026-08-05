@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 export default function Contact() {
   return (
     <div className="min-h-screen bg-[#F9F9F9]">
@@ -10,7 +8,7 @@ export default function Contact() {
           </h1>
           
           <p className="font-[family-name:var(--font-roboto)] text-xl text-[#333333] mb-12 text-center">
-            Questions, collaboration ideas, or inquiries about programs and visualisations? Let's connect.
+            Questions, collaboration ideas, or inquiries about programs and visualisations? Let&apos;s connect.
           </p>
           
           {/* Contact Details */}
@@ -43,35 +41,35 @@ export default function Contact() {
                       <div>
                         <p className="font-[family-name:var(--font-roboto)] text-xs text-[#666666] mb-1">Email</p>
                         <a 
-                          href="mailto:p.meehan.domokos@gmail.com" 
+                          href="mailto:peter@tebostudio.com"
                           className="font-[family-name:var(--font-roboto)] text-[#39A6A3] hover:text-[#329d9a] transition-colors"
                         >
-                          p.meehan.domokos@gmail.com
-                        </a>
-                      </div>
-                      <div>
-                        <p className="font-[family-name:var(--font-roboto)] text-xs text-[#666666] mb-1">Phone (UK)</p>
-                        <a 
-                          href="tel:+447547196642" 
-                          className="font-[family-name:var(--font-roboto)] text-[#39A6A3] hover:text-[#329d9a] transition-colors"
-                        >
-                          +44 7547 196642
+                          peter@tebostudio.com
                         </a>
                       </div>
                       <div>
                         <p className="font-[family-name:var(--font-roboto)] text-xs text-[#666666] mb-1">Phone (Ireland)</p>
                         <a 
-                          href="tel:+353852076241" 
+                          href="tel:+353852076241"
                           className="font-[family-name:var(--font-roboto)] text-[#39A6A3] hover:text-[#329d9a] transition-colors"
                         >
                           +353 85 207 6241
+                        </a>
+                      </div>
+                      <div>
+                        <p className="font-[family-name:var(--font-roboto)] text-xs text-[#666666] mb-1">Phone (UK)</p>
+                        <a 
+                          href="tel:+447547196642"
+                          className="font-[family-name:var(--font-roboto)] text-[#39A6A3] hover:text-[#329d9a] transition-colors"
+                        >
+                          +44 7547 196642
                         </a>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Locations */}
+                {/* Location */}
                 <div className="flex items-start gap-4">
                   <div className="flex-shrink-0 w-12 h-12 bg-[#39A6A3]/10 rounded-lg flex items-center justify-center">
                     <svg className="w-6 h-6 text-[#39A6A3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -81,28 +79,54 @@ export default function Contact() {
                   </div>
                   <div className="flex-1">
                     <h3 className="font-[family-name:var(--font-montserrat)] font-semibold text-[#1B2A49] mb-3">
-                      Locations
+                      Location
                     </h3>
                     <div className="space-y-3">
                       <div>
-                        <p className="font-[family-name:var(--font-roboto)] text-xs text-[#666666] mb-1">UK</p>
+                        <p className="font-[family-name:var(--font-roboto)] text-xs text-[#666666] mb-1">Galway, Ireland</p>
                         <p className="font-[family-name:var(--font-roboto)] text-[#39A6A3]">
-                          35 Upper Street, 
-                        </p>
-                        <p className="font-[family-name:var(--font-roboto)] text-[#39A6A3]">
-                          Salisbury, SP2 8LS
-                        </p>
-                      </div>
-                      <div>
-                        <p className="font-[family-name:var(--font-roboto)] text-xs text-[#666666] mb-1">Ireland</p>
-                        <p className="font-[family-name:var(--font-roboto)] text-[#39A6A3]">
-                          5 Whitestrand Park,
+                          5 Whitestrand Park
                         </p>
                         <p className="font-[family-name:var(--font-roboto)] text-[#39A6A3]">
                           Galway, H91 YX65
                         </p>
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Switchplay */}
+              <div className="pt-6 border-t border-gray-200">
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0 w-12 h-12 bg-[#39A6A3]/10 rounded-lg flex items-center justify-center">
+                    <svg className="w-6 h-6 text-[#39A6A3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                    </svg>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-[family-name:var(--font-montserrat)] font-semibold text-[#1B2A49] mb-3">
+                      Switchplay
+                    </h3>
+                    <p className="font-[family-name:var(--font-roboto)] text-[#666666] leading-relaxed">
+                      For enquiries about Switchplay, visit{" "}
+                      <a
+                        href="https://switchplay.ie"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#39A6A3] hover:text-[#329d9a] transition-colors"
+                      >
+                        switchplay.ie
+                      </a>{" "}
+                      or email{" "}
+                      <a
+                        href="mailto:peter@switchplay.ie"
+                        className="text-[#39A6A3] hover:text-[#329d9a] transition-colors"
+                      >
+                        peter@switchplay.ie
+                      </a>
+                      .
+                    </p>
                   </div>
                 </div>
               </div>

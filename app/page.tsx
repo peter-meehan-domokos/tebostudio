@@ -1,39 +1,126 @@
 import Image from "next/image";
 import Link from "next/link";
 import Birds from "./components/visualisations/birds-visual";
+import { SwitchplayEditorialFeature } from "./components/SwitchplayEditorialFeature";
+// import { SwitchplayFeature } from "./components/SwitchplayFeature";
+import { PerfectSquareFeature } from "./components/PerfectSquareFeature";
+import { DataVisualisationAuditFeature } from "./components/DataVisualisationAuditFeature";
 
 export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#F9F9F9]">
       {/* Hero / Header Section */}
-      <section className="bg-white py-20 px-6 md:py-32">
-        <div className="max-w-7xl mx-auto flex flex-col-reverse md:grid md:grid-cols-2 gap-12 items-center">
-          <div className="text-center md:text-left">
+      <section className="relative overflow-hidden bg-white px-6 pt-20 pb-16 md:pt-32 md:pb-24">
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at 66% 44%, rgba(114, 136, 156, 0.07), transparent 58%), radial-gradient(ellipse at 34% 72%, rgba(57, 166, 163, 0.035), transparent 48%), radial-gradient(ellipse at 44% 82%, rgba(255, 184, 77, 0.026), transparent 42%)",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute bottom-[12%] left-[12%] right-[18%] z-0 h-32 md:h-44"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(114, 136, 156, 0.045), transparent 72%)",
+          }}
+        />
+        <div className="relative z-10 max-w-7xl mx-auto flex flex-col-reverse md:grid md:grid-cols-2 gap-12 items-center">
+          <div className="relative z-20 text-center md:text-left">
             <h1 className="font-[family-name:var(--font-montserrat)] font-bold text-5xl md:text-6xl text-[#1B2A49] mb-6 leading-tight">
               Making sense of a complex world
             </h1>
-            <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-8">
+            {/*this is for later when I start doing tebos properly<p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-8">
               Welcome to my studio, where I design and build data visualisations and sense-making experiences supported by interactive tools — called TEBOs. For work and education.
+            </p>*/}
+            <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-2">
+              I design and build visualisations and interactive tools that help people understand, learn and navigate complex systems.
+            </p>
+            <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-8">
+              I focus on revealing relationships in data, experience and behaviour, turning them into tools people can act on.
             </p>
             <Link
               href="/projects"
               className="inline-block bg-[#FFB84D] hover:bg-[#f5ab3d] text-[#1B2A49] font-[family-name:var(--font-montserrat)] font-semibold px-8 py-4 rounded-lg transition-colors text-lg"
             >
-              Explore my work
+              Explore projects
             </Link>
             <p className="font-[family-name:var(--font-roboto)] text-sm text-[#333333] mt-4">
-              Discover how to bring complex ideas and data to life across a variety of fields.
+              Visual systems for understanding relationships, behaviour, and progress.
             </p>
           </div>
-          <div className="rounded-2xl aspect-video overflow-visible">
-            <Birds />
+          <div className="relative isolate aspect-video translate-y-4 overflow-visible md:translate-y-6">
+            <div
+              className="pointer-events-none absolute -inset-x-[14%] -inset-y-[20%] z-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 54% 48%, rgba(114, 136, 156, 0.11), transparent 60%), radial-gradient(circle at 34% 64%, rgba(57, 166, 163, 0.055), transparent 44%)",
+              }}
+            />
+            <div
+              className="pointer-events-none absolute -inset-x-[8%] -inset-y-[12%] z-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 62% 38%, rgba(255, 184, 77, 0.035), transparent 42%), radial-gradient(ellipse at 48% 62%, rgba(27, 42, 73, 0.04), transparent 64%)",
+              }}
+            />
+            <div className="relative z-10 h-full w-full translate-x-0 md:w-[124%] md:-translate-x-[14%]">
+              <Birds />
+            </div>
+            <div className="pointer-events-none absolute left-[58%] top-[47%] z-20 h-28 w-28 -translate-x-1/2 -translate-y-1/2 md:h-36 md:w-36">
+              <span className="hero-birds-pulse absolute left-1/2 top-1/2 block h-full w-full rounded-full border border-[rgba(114,136,156,0.16)]" />
+              <span className="hero-birds-pulse hero-birds-pulse-delayed absolute left-1/2 top-1/2 block h-full w-full rounded-full border border-[rgba(57,166,163,0.12)]" />
+            </div>
+            <style>{`
+              @keyframes hero-birds-pulse {
+                0%,
+                76% {
+                  opacity: 0;
+                  transform: translate(-50%, -50%) scale(0.16);
+                  filter: blur(0);
+                }
+                78% {
+                  opacity: 1;
+                }
+                88% {
+                  opacity: 0.38;
+                  transform: translate(-50%, -50%) scale(1.08);
+                  filter: blur(0.4px);
+                }
+                100% {
+                  opacity: 0;
+                  transform: translate(-50%, -50%) scale(1.85);
+                  filter: blur(1.1px);
+                }
+              }
+
+              .hero-birds-pulse {
+                animation: hero-birds-pulse 12.8s ease-out infinite;
+              }
+
+              .hero-birds-pulse-delayed {
+                animation-delay: 0.32s;
+              }
+            `}</style>
           </div>
         </div>
       </section>
 
+      {/* Switchplay Editorial Feature */}
+      <SwitchplayEditorialFeature />
+
+      {/* Switchplay Featured Project */}
+      {/* <SwitchplayFeature /> */}
+
+      {/* Perfect Square Featured Project */}
+      <PerfectSquareFeature />
+
+      {/* Data Visualisation Audit Featured Service */}
+      <DataVisualisationAuditFeature />
+
       {/* Portfolio / Case Studies Section */}
-      <section className="py-20 px-6 bg-white">
+      <section className="hidden py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <h2 className="font-[family-name:var(--font-montserrat)] font-semibold text-4xl text-[#1B2A49] mb-4 text-center">
             Featured Projects
@@ -184,7 +271,10 @@ export default function Home() {
             Hi, I'm Peter
           </h2>
           <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-6 leading-relaxed">
-            I work with software teams, clients and academics across multiple sectors to turn complex data into clear, explorable interfaces — from high-quality core charts to bespoke visual systems. My work bridges analytics, technology and learning, grounded in strong information design, interaction design, and data literacy.
+            I work with software teams, clients and academics across multiple sectors - particularly sport and education - to turn complex data, knowledge and processes into clear, explorable digital tools.
+          </p>
+          <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-6 leading-relaxed">
+            My work combines software engineering and applied AI with learning and human development, grounded in information visualisation, interaction design, the learning sciences and practical experience across education, sport and technology.
           </p>
           <Link
             href="/about"
@@ -214,7 +304,10 @@ export default function Home() {
                 Hi, I'm Peter
               </h2>
               <p className="font-[family-name:var(--font-roboto)] text-lg md:text-xl text-white/95 mb-6 leading-relaxed drop-shadow-md">
-                I work with software teams, clients and academics across multiple sectors to turn complex data into clear, explorable interfaces — from high-quality core charts to bespoke visual systems. My work bridges analytics, technology and learning, grounded in strong information design, interaction design, and data literacy.
+                I work with software teams, clients and academics across multiple sectors - particularly sport and education - to turn complex data, knowledge and processes into clear, explorable digital tools.
+              </p>
+              <p className="font-[family-name:var(--font-roboto)] text-lg md:text-xl text-white/95 mb-6 leading-relaxed drop-shadow-md">
+                My work combines software engineering and applied AI with learning and human development, grounded in information visualisation, interaction design, the learning sciences and practical experience across education, sport and technology.
               </p>
               <Link
                 href="/about"
@@ -381,7 +474,7 @@ export default function Home() {
                 Let's collaborate
               </h2>
               <p className="font-[family-name:var(--font-roboto)] text-lg opacity-90">
-                Want to collaborate, book a program, or explore a data project? Get in touch.
+                Want to collaborate, book an audit, or explore a data project? Get in touch.
               </p>
             </div>
             <div className="flex flex-col md:flex-row gap-4">

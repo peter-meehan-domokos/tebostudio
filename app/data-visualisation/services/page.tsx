@@ -23,6 +23,12 @@ export default function DataVisualisationServices() {
           <p className="font-[family-name:var(--font-roboto)] text-[#333333] italic">
             Content coming soon...
           </p>
+          <Link
+            href="/data-visualisation/services/audit"
+            className="inline-block mt-6 bg-[#39A6A3] hover:bg-[#329d9a] text-white font-[family-name:var(--font-montserrat)] font-semibold px-6 py-3 rounded-lg transition-colors"
+          >
+            Review sample audit →
+          </Link>
         </div>
       </main>
     </div>

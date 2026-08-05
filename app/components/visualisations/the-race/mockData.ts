@@ -175,9 +175,6 @@ const metricRawDatasetsForPlayers = mockPlayers.map(player =>
     generatePlayerDatasets(player)
 );
 
-// Log datasets
-console.log('Raw Datasets:', metricRawDatasetsForPlayers);
-
 // Transform raw datasets into datapoints
 const createDatapoints = (rawDatasets: MetricRawDatasetsForPlayer[]): Datapoint[] => {
     return rawDatasets.flatMap(playerData => {

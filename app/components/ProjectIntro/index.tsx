@@ -5,7 +5,7 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { IntroSlide } from '@/app/projects/[slug]/project-config';
 import SlideLayout from './slide/SlideLayout';
-import Slide from './slide/page';
+import Slide from './slide/Slide';
 import './intro.css';
 
 interface ProjectIntroProps {

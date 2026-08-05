@@ -130,16 +130,16 @@ export default function About() {
             </h2>
             <div className="space-y-4 font-[family-name:var(--font-roboto)] text-[#333333] leading-relaxed">
               <p>
-                TEBO Studio is my design-and-build practice for data visualisation and interactive tools.
+                TEBO Studio is my design-and-build practice for data visualisation, interactive tools and learning systems.
               </p>
               <p>
-                I turn complex data into clear, explorable interfaces — from high-quality core charts to bespoke visual systems and interactions when off-the-shelf approaches aren't enough.
+                I turn complex data, knowledge and processes into clear, explorable digital experiences — from high-quality core charts to bespoke visual systems, software products and interactions when off-the-shelf approaches are not enough.
               </p>
               <p>
-                My background combines frontend engineering (D3/TypeScript/React) with deep strengths in the foundations of data visualisation: information design, UX, visual science, data flow, data literacy & maths education — all focused on helping people understand what the data is really saying.
+                My background combines software engineering with deep strengths in the foundations of data visualisation, learning and human development: information design, UX, visual science, data flow, mathematics education and youth development.
               </p>
               <p>
-                Alongside product work, TEBO Studio also includes learning-focused tools and experiences, where interactivity becomes a way to develop insight, confidence, and agency.
+                The common goal is helping people to understand complex systems and to act with greater agency.
               </p>
 
               {/* Jump Links */}
@@ -190,12 +190,12 @@ export default function About() {
                 In TEBO Studio, TEBOs bridge the gap between:
               </p>
               <ul className="list-disc list-inside space-y-2 ml-4">
-                <li>data and meaning</li>
+                <li>information and meaning</li>
                 <li>intuition and analysis</li>
                 <li>domain knowledge and technical modelling</li>
               </ul>
               <p>
-                Some TEBOs look like visualisations. Some look like simulations. Some look like learning tools. What they share is this: they turn abstract or hidden structure into something people can interact with — and therefore reason about.
+                Some TEBOs look like visualisations. Some look like simulations. Some help people learn from one another. What they share is this: they turn abstract or hidden structure into something people can interact with — and therefore reason about.
               </p>
               <p>
                 The idea connects to sociocultural theories of learning and development: understanding is built through tools, structures, and shared activity.
@@ -254,12 +254,12 @@ export default function About() {
                 Learning tools & programmes
               </h3>
               <p>
-                Alongside product work, I also design learning tools and programmes that build understanding, confidence, and agency.
+                I design and build learning products that help people develop understanding, confidence and agency. This includes tools for guided learning, peer learning and the structured sharing of experience.
               </p>
-              <p>Current programmes include:</p>
+              <p>Examples</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
+                <li><strong>Switchplay</strong> — a peer-learning and progression platform that helps people turn experience into structured, reusable paths that others can follow and adapt. This grew out of a football player development tool.</li>
                 <li><strong>Make Sense</strong> — practical, technology-supported sense-making for young people in alternative and non-traditional learning settings</li>
-                <li><strong>Switchplay</strong> — football-based data + maths programme combining real activity with simulation and analysis</li>
               </ul>
               <p>
                 These tools and experiences are designed to work in real settings: not just "edtech content", but robust interactive tools and activities that support facilitators and learners.
@@ -343,8 +343,8 @@ export default function About() {
                 I didn't come into software through a typical path.
               </p>
               <p>
-                I spent many years as a mathematics teacher, where I became obsessed with a practical question:
-                why do some approaches empower people — and others shut them down?
+                I spent many years as a mathematics teacher and football coach, where I became obsessed with a practical question:
+                why do some approaches empower people to make progress — and others shut them down?
               </p>
               <p>Teaching gave me a deep foundation in:</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
@@ -357,13 +357,13 @@ export default function About() {
                 Later, I moved into software, completed an MSc in learning technologies and computer science, and retrained as a programmer. I began building interactive tools not just as "interfaces", but as ways of thinking.
               </p>
               <p>
-                Since then, I've worked as a frontend and data visualisation engineer and also built founder-led work — notably Switchplay, a football data platform. Across domains (sport, public transport, analytics platforms), the common thread has stayed the same:
+                Since then, I've worked as a software engineer while also developing founder-led products — most notably Switchplay, a peer-learning and progression platform that began in professional football academies. The common thread has remained the same:
               </p>
               <p className="font-semibold">
-                building interactive tools that help people make sense of complex systems — and act with agency.
+                empowering people to make sense out of complexity and noise — and to act with agency.
               </p>
               <p>
-                Over time, the tools have changed — from whiteboards to code, from lessons to interfaces — but the thread has stayed the same. In many ways, TEBO Studio is about the tension between change and constancy: how systems evolve over time, and the stable patterns that enable sense-making.
+                Over time, the tools have changed — from whiteboards and football pitches to code, from lessons to interfaces — but the thread has stayed the same. In many ways, TEBO Studio is about the tension between change and constancy: how people and systems evolve over time, and the stable patterns that enable sense-making.
               </p>
 
               {/* Photo Card */}
@@ -374,7 +374,7 @@ export default function About() {
                 <div className="flex flex-col md:flex-row gap-4 items-start">
                   <div className="w-full md:w-auto flex-shrink-0">
                     <Image 
-                      src="/fiddle-child.png" 
+                      src="/fiddle-child.png"
                       alt="Playing fiddle as a child in 1988" 
                       width={400}
                       height={320}
@@ -383,7 +383,7 @@ export default function About() {
                   </div>
                   <div className="w-full md:flex-1">
                     <Image 
-                      src="/fiddle-adult.png" 
+                      src="/fiddle-adult.png"
                       alt="Playing fiddle in 2025" 
                       width={600}
                       height={320}

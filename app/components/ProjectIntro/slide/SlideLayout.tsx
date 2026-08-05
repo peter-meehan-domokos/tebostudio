@@ -1,6 +1,6 @@
 'use client';
-import Controls from './controls/page';
-import Footer from './footer/page';
+import Controls from './controls/Controls';
+import Footer from './footer/Footer';
 
 /**
  * @description Renders a wrapper for a slide child, adding controls and a footer (if applicable)
