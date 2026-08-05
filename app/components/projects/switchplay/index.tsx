@@ -3,6 +3,7 @@ import Image from "next/image";
 interface ProjectSectionProps {
   heading: string;
   text: string;
+  text2?: string;
   image: {
     src: string;
     alt: string;
@@ -90,6 +91,7 @@ function ProjectImage({
 function ProjectSection({
   heading,
   text,
+  text2,
   image,
   imageFirstOnDesktop = false,
   imageTreatment,
@@ -107,6 +109,11 @@ function ProjectSection({
           <p className="max-w-xl font-[family-name:var(--font-roboto)] text-lg leading-relaxed text-[#4D5360]">
             {text}
           </p>
+          {text2 && (
+              <p className="mt-4 max-w-xl font-[family-name:var(--font-roboto)] text-lg leading-relaxed text-[#4D5360]">
+                {text2}
+              </p>
+          )}
         </div>
 
         <div
@@ -138,13 +145,16 @@ export default function SwitchplayProject() {
               Switchplay
             </h1>
             <p className="mb-7 max-w-xl font-[family-name:var(--font-montserrat)] text-3xl font-semibold leading-tight text-[#1B2A49] md:text-5xl">
-              Designing progression systems for noisy human environments.
+              Designing shared paths for noisy human environments.
             </p>
             <p className="mb-5 max-w-2xl font-[family-name:var(--font-roboto)] text-lg leading-relaxed text-[#4D5360] md:text-xl">
-              Switchplay explores how people can make progress in complex environments where objective data, expert judgement, lived experience and social noise all interact.
+              Switchplay is a peer-learning platform that helps people turn experience into structured, reusable paths that others can follow, adapt and build upon.
+            </p>
+            <p className="max-w-2xl font-[family-name:var(--font-roboto)] text-base leading-relaxed text-[#4D5360] md:text-lg mb-3">
+              It supports progress in complex environments where objective data, expert judgement, lived experience and social noise all interact. Rather than treating knowledge as something delivered only by an institution or expert, Switchplay helps people learn from the practical experience of others while retaining their own judgement and context.
             </p>
             <p className="max-w-2xl font-[family-name:var(--font-roboto)] text-base leading-relaxed text-[#4D5360] md:text-lg">
-              The project began as a player development concept for professional football academies, where coaches, analysts, sport scientists, psychologists and players all contribute to development decisions. It later evolved into a broader system for structuring goals, actions and signals into reusable paths.
+              The project began in professional football player development, where players, coaches, analysts, sport scientists and psychologists all hold different parts of the development picture. It later evolved into a broader platform for creating and sharing paths made from goals, actions and meaningful signals.
             </p>
           </div>
 
@@ -167,7 +177,8 @@ export default function SwitchplayProject() {
 
       <ProjectSection
         heading="Balancing data and human judgement"
-        text="Development rarely follows data alone. Switchplay was designed to support objective evidence, professional expertise and personal experience within the same progression system."
+        text="Development rarely follows data alone. Switchplay brings objective evidence, professional expertise, peer knowledge and personal experience into the same progression path."
+        text2="Data can inform a decision without becoming the decision. The person following the path remains responsible for interpreting signals in relation to their own circumstances."
         image={{
           src: "/tebostudio/images/switchplay/back.png",
           alt: "Back of a Switchplay card combining signal fields, video evidence, reflection and commentary",
@@ -179,7 +190,8 @@ export default function SwitchplayProject() {
 
       <ProjectSection
         heading="Reducing noise through structure"
-        text="In complex environments, information is rarely scarce. More often, important signals become buried beneath competing priorities. Switchplay uses deliberate constraints - three channels, three steps and three signals - to help users focus on what matters most."
+        text="In complex environments, information is rarely scarce. More often, useful experience and important signals become buried beneath competing priorities."
+        text2="Switchplay uses deliberate constraints—three channels, three steps and three signals—to help creators express what matters clearly and help followers focus without becoming overwhelmed."
         image={{
           src: "/tebostudio/images/switchplay/front.png",
           alt: "Front of a Switchplay card showing three channels, three steps and three signals",
@@ -192,7 +204,8 @@ export default function SwitchplayProject() {
 
       <ProjectSection
         heading="Designing progression through cards"
-        text="Cards transform progression into a sequence of manageable stages. The metaphor makes development feel more tangible, approachable and human than traditional plans or dashboards."
+        text="Cards turn a path into a sequence of manageable stages. Each card can bring together practical actions, guidance, evidence and reflection in a form that feels more tangible and approachable than a traditional plan or dashboard."
+        text2="The card structure also helps creators translate lived experience into something another person can understand and use."
         image={{
           src: "/tebostudio/images/switchplay/deck.png",
           alt: "Switchplay card stack framed as progression objects across stages",
@@ -204,7 +217,8 @@ export default function SwitchplayProject() {
 
       <ProjectSection
         heading="Humanising data visualisation"
-        text="Traditional charts often frame progress as success or failure. Switchplay experiments with softer force-field visualisations that preserve context, uncertainty and interpretation."
+        text="Traditional charts can frame progress too quickly as success or failure. Switchplay experiments with softer force-field visualisations that preserve context, uncertainty and interpretation."
+        text2="Signals are there to support reflection and conversation—not to replace human judgement or define the person following the path."
         image={{
           src: "/tebostudio/images/switchplay/signals.png",
           alt: "Close-up of Switchplay force-field signal visualisation",
@@ -216,8 +230,9 @@ export default function SwitchplayProject() {
       />
 
       <ProjectSection
-        heading="From individual paths to shared progression systems"
-        text="A single user may follow multiple journeys at once. In team environments, decks can represent individual players, creating a shared progression language across coaches, analysts and athletes."
+        heading="From individual paths to shared, adaptable paths"
+        text="A Switchplay path can begin with one person’s experience, but its value grows when that knowledge is structured into a reusable deck that others can follow, adapt and learn from through action and reflection."
+        text2="In teams and organisations, shared decks can also create a common language for progression across coaches, practitioners, colleagues and participants without requiring everyone to hold the same perspective."
         image={{
           src: "/tebostudio/images/switchplay/decks.png",
           alt: "Overview of multiple Switchplay decks representing parallel progression paths",

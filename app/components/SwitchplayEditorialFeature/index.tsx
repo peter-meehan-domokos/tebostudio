@@ -28,7 +28,7 @@ export function SwitchplayEditorialFeature(): JSX.Element {
               The Problem
             </p>
             <p className="font-[family-name:var(--font-roboto)] text-base leading-relaxed text-[#4D5360] md:text-lg">
-              In complex environments, progress is shaped by both data and human judgement. Yet people must often navigate competing priorities, uncertainty, and information overload while trying to stay focused on what matters most.
+              In complex environments, progress is shaped by data, human judgement and the experience of other people. Yet useful knowledge is often fragmented, difficult to share, or lost in noise, while people must navigate competing priorities and stay focused on what matters most.
             </p>
           </div>
 
@@ -37,7 +37,7 @@ export function SwitchplayEditorialFeature(): JSX.Element {
               The Approach
             </p>
             <p className="font-[family-name:var(--font-roboto)] text-base leading-relaxed text-[#4D5360] md:text-lg">
-              Switchplay explores how progression systems can balance objective evidence with human experience. Structured decks, layered cards, and human-centred visualisations help people focus on meaningful signals without reducing development to scores and dashboards.
+              Switchplay helps people turn experience into structured, reusable paths that others can follow and adapt. Decks, layered cards and human-centred visualisations combine peer knowledge with meaningful signals—supporting progress without reducing development to scores and dashboards.
             </p>
           </div>
 
@@ -48,7 +48,7 @@ export function SwitchplayEditorialFeature(): JSX.Element {
             View project →
           </Link>
           <p className="mt-4 font-[family-name:var(--font-roboto)] text-xs leading-relaxed text-[#4D5360]">
-            See how progression systems can support growth without turning data into judgement.
+            See how shared paths can help people learn from experience, focus on meaningful signals and make progress without turning data into judgement.
           </p>
         </div>
 

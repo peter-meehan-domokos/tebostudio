@@ -271,7 +271,10 @@ export default function Home() {
             Hi, I'm Peter
           </h2>
           <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-6 leading-relaxed">
-            I work with software teams, clients and academics across multiple sectors to turn complex data into clear, explorable interfaces — from high-quality core charts to bespoke visual systems. My work bridges analytics, technology and learning, grounded in strong information design, interaction design, and data literacy.
+            I work with software teams, clients and academics across multiple sectors - particularly sport and education - to turn complex data, knowledge and processes into clear, explorable digital tools.
+          </p>
+          <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] mb-6 leading-relaxed">
+            My work combines software engineering and applied AI with learning and human development, grounded in information visualisation, interaction design, the learning sciences and practical experience across education, sport and technology.
           </p>
           <Link
             href="/about"
@@ -301,7 +304,10 @@ export default function Home() {
                 Hi, I'm Peter
               </h2>
               <p className="font-[family-name:var(--font-roboto)] text-lg md:text-xl text-white/95 mb-6 leading-relaxed drop-shadow-md">
-                I work with software teams, clients and academics across multiple sectors to turn complex data into clear, explorable interfaces — from high-quality core charts to bespoke visual systems. My work bridges analytics, technology and learning, grounded in strong information design, interaction design, and data literacy.
+                I work with software teams, clients and academics across multiple sectors - particularly sport and education - to turn complex data, knowledge and processes into clear, explorable digital tools.
+              </p>
+              <p className="font-[family-name:var(--font-roboto)] text-lg md:text-xl text-white/95 mb-6 leading-relaxed drop-shadow-md">
+                My work combines software engineering and applied AI with learning and human development, grounded in information visualisation, interaction design, the learning sciences and practical experience across education, sport and technology.
               </p>
               <Link
                 href="/about"
