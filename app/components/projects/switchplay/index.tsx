@@ -226,6 +226,35 @@ export default function SwitchplayProject() {
         }}
         imageTreatment="wide"
       />
+
+      <section className="px-6 py-20 md:py-28">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-2xl border-t border-[#1B2A49]/10 pt-10">
+            <h2 className="mb-5 font-[family-name:var(--font-montserrat)] text-3xl font-bold leading-tight text-[#1B2A49] md:text-4xl">
+              Find out more
+            </h2>
+            <p className="font-[family-name:var(--font-roboto)] text-lg leading-relaxed text-[#4D5360]">
+              Interested in learning more about Switchplay or getting involved? Visit{" "}
+              <a
+                href="https://switchplay.ie"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#1B2A49] underline decoration-[#39A6A3]/50 underline-offset-4 transition-colors hover:text-[#39A6A3]"
+              >
+                switchplay.ie
+              </a>{" "}
+              or get in touch directly by emailing{" "}
+              <a
+                href="mailto:peter@switchplay.ie"
+                className="font-medium text-[#1B2A49] underline decoration-[#39A6A3]/50 underline-offset-4 transition-colors hover:text-[#39A6A3]"
+              >
+                peter@switchplay.ie
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
