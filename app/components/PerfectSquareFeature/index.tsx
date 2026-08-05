@@ -16,7 +16,7 @@ export function PerfectSquareFeature(): JSX.Element {
 
         {/* Eyebrow label */}
         <p className="font-[family-name:var(--font-montserrat)] text-xs font-semibold text-[#39A6A3] uppercase tracking-widest mb-8">
-          Featured System
+          Featured Project
         </p>
 
         <div className="flex flex-col-reverse lg:grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">

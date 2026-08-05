@@ -17,7 +17,7 @@ export function SwitchplayEditorialFeature(): JSX.Element {
       <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[minmax(0,0.92fr)_minmax(420px,1fr)] lg:items-center lg:gap-24">
         <div className="max-w-xl">
           <p className="mb-6 font-[family-name:var(--font-montserrat)] text-xs font-semibold uppercase tracking-widest text-[#7B796F]">
-            Featured system
+            Featured App
           </p>
           <h2 className="mb-6 font-[family-name:var(--font-montserrat)] text-5xl font-bold leading-tight text-[#1B2A49] md:text-6xl">
             Switchplay
