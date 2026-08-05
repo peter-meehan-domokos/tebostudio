@@ -709,25 +709,44 @@ export default function BirdsVisual() {
         }}
       />
       
-      {/* Click instruction below the visual */}
-      <div style={{
-        position: 'absolute',
-        bottom: -30,
-        left: '50%',
-        transform: 'translateX(-50%)',
-        fontFamily: 'var(--font-roboto)',
-        fontSize: 14,
-        fontWeight: 400,
-        color: 'rgba(27, 42, 73, 0.48)',
-        textAlign: 'center',
-        opacity: 0.86,
-        whiteSpace: 'nowrap',
-        letterSpacing: '0.01em',
-        animation: 'hero-birds-label-pulse 5.4s ease-out infinite'
-      }}>
+      <div className="hero-birds-label">
         disturb the system
       </div>
       <style>{`
+        .hero-birds-label {
+          position: absolute;
+          bottom: -30px;
+          left: 50%;
+          transform: translateX(-50%);
+          font-family: var(--font-roboto);
+          font-size: 14px;
+          font-weight: 400;
+          color: rgba(27, 42, 73, 0.48);
+          text-align: center;
+          opacity: 0;
+          white-space: nowrap;
+          letter-spacing: 0.01em;
+          animation:
+            hero-birds-label-fade-in 1.1s ease-out 1.65s both,
+            hero-birds-label-pulse 5.4s ease-out 2.75s infinite;
+        }
+
+        @media (max-width: 767px) and (orientation: portrait) {
+          .hero-birds-label {
+            top: -28px;
+            bottom: auto;
+          }
+        }
+
+        @keyframes hero-birds-label-fade-in {
+          0% {
+            opacity: 0;
+          }
+          100% {
+            opacity: 0.86;
+          }
+        }
+
         @keyframes hero-birds-label-pulse {
           0%,
           58% {
