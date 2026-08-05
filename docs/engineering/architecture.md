@@ -26,7 +26,7 @@ Main routes currently present:
 | `/newsletter` | `app/newsletter/page.tsx` | Static newsletter form | Placeholder |
 | `/about`, `/contact`, `/testimonials` | respective folders | Static public pages | Active |
 
-Important: `app/components/ProjectIntro/slide/page.tsx` also creates a public route because it is a `page.tsx` inside `app`. That looks accidental. The `controls` and `footer` folders also contain `page.tsx` files and may be routable in the app structure.
+Important: component files under `app/components` should not be named `page.tsx`, because that creates public routes in the App Router. The `ProjectIntro` slide, controls, and footer components have been renamed away from `page.tsx` to avoid accidental `/components/...` routes.
 
 **2. Homepage Components**
 Used on homepage:
