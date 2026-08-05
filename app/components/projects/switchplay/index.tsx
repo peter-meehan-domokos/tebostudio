@@ -162,7 +162,7 @@ export default function SwitchplayProject() {
             <div className="absolute inset-y-10 left-1/2 -z-10 w-[68%] -translate-x-1/2 rounded-full bg-[#8CA4B4]/20 blur-3xl" />
             <div className="relative aspect-[780/1564] w-[min(78vw,500px)] lg:w-[min(42vw,560px)]">
               <Image
-                src="/tebostudio/images/switchplay/deck.png"
+                src="/images/switchplay/deck.png"
                 alt="Switchplay progression card deck stack"
                 width={780}
                 height={1564}
@@ -180,7 +180,7 @@ export default function SwitchplayProject() {
         text="Development rarely follows data alone. Switchplay brings objective evidence, professional expertise, peer knowledge and personal experience into the same progression path."
         text2="Data can inform a decision without becoming the decision. The person following the path remains responsible for interpreting signals in relation to their own circumstances."
         image={{
-          src: "/tebostudio/images/switchplay/back.png",
+          src: "/images/switchplay/back.png",
           alt: "Back of a Switchplay card combining signal fields, video evidence, reflection and commentary",
           width: 794,
           height: 1146,
@@ -193,7 +193,7 @@ export default function SwitchplayProject() {
         text="In complex environments, information is rarely scarce. More often, useful experience and important signals become buried beneath competing priorities."
         text2="Switchplay uses deliberate constraints—three channels, three steps and three signals—to help creators express what matters clearly and help followers focus without becoming overwhelmed."
         image={{
-          src: "/tebostudio/images/switchplay/front.png",
+          src: "/images/switchplay/front.png",
           alt: "Front of a Switchplay card showing three channels, three steps and three signals",
           width: 794,
           height: 1146,
@@ -207,7 +207,7 @@ export default function SwitchplayProject() {
         text="Cards turn a path into a sequence of manageable stages. Each card can bring together practical actions, guidance, evidence and reflection in a form that feels more tangible and approachable than a traditional plan or dashboard."
         text2="The card structure also helps creators translate lived experience into something another person can understand and use."
         image={{
-          src: "/tebostudio/images/switchplay/deck.png",
+          src: "/images/switchplay/deck.png",
           alt: "Switchplay card stack framed as progression objects across stages",
           width: 780,
           height: 1564,
@@ -220,7 +220,7 @@ export default function SwitchplayProject() {
         text="Traditional charts can frame progress too quickly as success or failure. Switchplay experiments with softer force-field visualisations that preserve context, uncertainty and interpretation."
         text2="Signals are there to support reflection and conversation—not to replace human judgement or define the person following the path."
         image={{
-          src: "/tebostudio/images/switchplay/signals.png",
+          src: "/images/switchplay/signals.png",
           alt: "Close-up of Switchplay force-field signal visualisation",
           width: 664,
           height: 682,
@@ -234,7 +234,7 @@ export default function SwitchplayProject() {
         text="A Switchplay path can begin with one person’s experience, but its value grows when that knowledge is structured into a reusable deck that others can follow, adapt and learn from through action and reflection."
         text2="In teams and organisations, shared decks can also create a common language for progression across coaches, practitioners, colleagues and participants without requiring everyone to hold the same perspective."
         image={{
-          src: "/tebostudio/images/switchplay/decks.png",
+          src: "/images/switchplay/decks.png",
           alt: "Overview of multiple Switchplay decks representing parallel progression paths",
           width: 840,
           height: 1564,

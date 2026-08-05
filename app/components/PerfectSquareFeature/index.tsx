@@ -31,7 +31,7 @@ export function PerfectSquareFeature(): JSX.Element {
               <div className="absolute -inset-x-16 -inset-y-10 bg-[radial-gradient(circle_at_58%_48%,rgba(57,166,163,0.18),transparent_38%)]" />
               <div className="relative aspect-[16/9] overflow-hidden">
                 <Image
-                  src="/tebostudio/images/perfect-square.png"
+                  src="/images/perfect-square.png"
                   alt="Perfect Square landscape visualisation field"
                   fill
                   className="object-cover object-center opacity-90 mix-blend-screen [filter:invert(1)_hue-rotate(180deg)_brightness(1.18)_contrast(1.08)]"

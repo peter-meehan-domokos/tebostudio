@@ -34,7 +34,7 @@ export function DataVisualisationAuditFeature(): JSX.Element {
                 <div className="relative mt-6 w-[min(96%,558px)] rotate-[-1deg]">
                   <div className="absolute -inset-10 -z-10 rounded-[2.5rem] bg-[#39A6A3]/9 blur-3xl" />
                   <Image
-                    src="/tebostudio/images/audit-card.png"
+                    src="/images/audit-card.png"
                     alt="Expanded data visualisation audit recommendation card"
                     width={558}
                     height={670}

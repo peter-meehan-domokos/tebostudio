@@ -59,7 +59,7 @@ export function SwitchplayEditorialFeature(): JSX.Element {
             <div className="absolute -left-[26%] bottom-[10%] -z-10 h-72 w-72 rounded-full bg-white/34 blur-2xl" />
 
             <Image
-              src="/tebostudio/images/switchplay-forcefield.png"
+              src="/images/switchplay-forcefield.png"
               alt="Switchplay stacked progression card interface"
               width={726}
               height={1510}
@@ -70,7 +70,7 @@ export function SwitchplayEditorialFeature(): JSX.Element {
 
             <div className="absolute -left-[10%] top-[60%] z-20 aspect-[7/10] w-[37%] rotate-[-2deg] overflow-hidden rounded-[1.35rem] bg-[#1B2A49]/72 shadow-[0_14px_30px_rgba(27,42,73,0.14)] ring-1 ring-white/12 sm:-left-[18%] sm:top-[58%] sm:w-[39%] lg:-left-[40%] lg:top-[51%] lg:w-[43%]">
               <Image
-                src="/tebostudio/images/switchplay-deck.png"
+                src="/images/switchplay-deck.png"
                 alt="Switchplay single-card force-field detail"
                 fill
                 className="object-cover object-center opacity-90"
