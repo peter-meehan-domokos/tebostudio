@@ -23,7 +23,7 @@ export function DataVisualisationAuditFeature(): JSX.Element {
 
           {/* Left column: visual — 3/5 */}
           <Link
-            href="/data-visualisation/services/audit"
+            href="/audit"
             className="lg:col-span-3 block group w-full"
             aria-label="Explore data visualisation audit services"
           >
@@ -83,7 +83,7 @@ export function DataVisualisationAuditFeature(): JSX.Element {
             </p>
 
             <Link
-              href="/data-visualisation/services/audit"
+              href="/audit"
               className="inline-block self-start bg-[#FFB84D] hover:bg-[#f5ab3d] text-[#1B2A49] font-[family-name:var(--font-montserrat)] font-semibold px-8 py-4 rounded-lg transition-colors text-base"
             >
               Review sample audit →

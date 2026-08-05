@@ -7,13 +7,6 @@ export default function DataVisualisationAudit(): JSX.Element {
   return (
     <div className="min-h-screen bg-[#F9F9F9]">
       <main className="max-w-7xl mx-auto px-6 py-20">
-        <Link
-          href="/data-visualisation/services"
-          className="inline-block font-[family-name:var(--font-roboto)] text-[#39A6A3] hover:text-[#329d9a] mb-8"
-        >
-          ← Back to Data Visualisation Services
-        </Link>
-
         <h1 className="font-[family-name:var(--font-montserrat)] font-bold text-5xl text-[#1B2A49] mb-6">
           Data Visualisation Audit
         </h1>
@@ -22,25 +15,18 @@ export default function DataVisualisationAudit(): JSX.Element {
           A practical, structured review of your current visualisations to improve clarity, usefulness,
           and decision-making confidence.
         </p>
-
         <section className="bg-white border border-[#E8E8E8] rounded-2xl p-6 md:p-8 mb-10">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <Link
               href="/contact"
               className="inline-block bg-[#FFB84D] hover:bg-[#f5ab3d] text-[#1B2A49] font-[family-name:var(--font-montserrat)] font-semibold px-8 py-4 rounded-lg transition-colors text-base text-center md:text-left"
             >
-              Book an audit →
-            </Link>
-            <Link
-              href="/contact"
-              className="font-[family-name:var(--font-roboto)] text-sm text-[#39A6A3] hover:text-[#329d9a]"
-            >
-              or start with a quick chat
+              Book an audit or chat →
             </Link>
           </div>
         </section>
         <p className="font-[family-name:var(--font-roboto)] text-lg text-[#333333] max-w-4xl mb-8 leading-relaxed">
-          Here is a sample review so you know what to expect - click 'View solutions' on the cards in the 'Even better if' section to see more.
+          Here is a sample review so you know what to expect - click &apos;View solutions&apos; on the cards in the &apos;Even better if&apos; section to see more.
         </p>
 
         <AuditDashboard />
